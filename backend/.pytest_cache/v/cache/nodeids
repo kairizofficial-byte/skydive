@@ -1,0 +1,16 @@
+[
+  "tests/test_auth_routes.py::TestAuthAPI::test_health_endpoint",
+  "tests/test_auth_routes.py::TestAuthAPI::test_login_invalid_user",
+  "tests/test_auth_routes.py::TestAuthAPI::test_login_user",
+  "tests/test_auth_routes.py::TestAuthAPI::test_register_duplicate_user",
+  "tests/test_auth_routes.py::TestAuthAPI::test_register_user",
+  "tests/test_crypto.py::TestAuthModels::test_password_min_length",
+  "tests/test_crypto.py::TestAuthModels::test_user_login_model",
+  "tests/test_crypto.py::TestAuthModels::test_user_register_validation",
+  "tests/test_crypto.py::TestCrypto::test_hash_and_verify_password",
+  "tests/test_crypto.py::TestCrypto::test_recovery_code_length",
+  "tests/test_crypto.py::TestCrypto::test_token_creation_and_decoding",
+  "tests/test_crypto.py::TestCrypto::test_unique_salts",
+  "tests/test_crypto.py::TestJWT::test_create_token_with_expiry",
+  "tests/test_crypto.py::TestJWT::test_decode_expired_token"
+]
