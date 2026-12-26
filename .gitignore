@@ -71,3 +71,8 @@ docs/THIRD_PARTY_LICENSES.md
 # OS files
 .DS_Store
 Thumbs.db
+# OMC state directory
+.omc/
+
+# Log files
+*.log

@@ -40,7 +40,7 @@ android {
     }
 
     composeOptions {
-        kotlinCompilerExtensionVersion = Versions.compose
+        kotlinCompilerExtensionVersion = "1.7.0"
     }
 
     packagingOptions {
@@ -59,50 +59,51 @@ android {
 }
 
 dependencies {
-    implementation(AndroidLibs.Ktx.coreKtx)
-    implementation(AndroidLibs.Ktx.lifecycleRuntimeKtx)
-    implementation(AndroidLibs.Ktx.activityCompose)
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.2")
+    implementation("androidx.activity:activity-compose:1.9.2")
 
     // Compose
-    implementation(AndroidLibs.Compose.ui)
-    implementation(AndroidLibs.Compose.uiTooling)
-    implementation(AndroidLibs.Compose.uiToolingPreview)
-    implementation(AndroidLibs.Compose.material3)
+    implementation("androidx.compose.ui:ui:1.7.0")
+    implementation("androidx.compose.ui:ui-tooling:1.7.0")
+    implementation("androidx.compose.ui:ui-tooling-preview:1.7.0")
+    implementation("androidx.compose.material3:material3:1.12.0")
 
     // Navigation
-    implementation(AndroidLibs.Navigation.compose)
+    implementation("androidx.navigation:navigation-compose:2.7.7")
 
     // Hilt DI
-    implementation(AndroidLibs.Hilt.hilt)
-    implementation(AndroidLibs.Hilt.hiltNavigation)
+    implementation("com.google.dagger:hilt-android:2.51.1")
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
 
     // Room Database
-    implementation(AndroidLibs.Room.roomRuntime)
-    kapt(AndroidLibs.Room.roomCompiler)
-    implementation(AndroidLibs.Room.roomKtx)
+    implementation("androidx.room:room-runtime:2.6.1")
+    kapt("androidx.room:room-compiler:2.6.1")
+    implementation("androidx.room:room-ktx:2.6.1")
 
     // Retrofit & Networking
-    implementation(AndroidLibs.Retrofit.retrofit)
-    implementation(AndroidLibs.Retrofit.okHttp)
-    implementation(AndroidLibs.Retrofit.okHttpLogging)
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 
     // Coroutines
-    implementation(AndroidLibs.Coroutines.coroutine)
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:3.5.0")
 
     // Security (Android Security Crypto)
-    implementation(AndroidLibs.Security.security)
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
 
     // Testing
-    testImplementation(AndroidLibs.Test.junit)
-    androidTestImplementation(AndroidLibs.Test.junit)
-    androidTestImplementation(AndroidLibs.Test.espresso)
-    androidTestImplementation(AndroidLibs.Test.mockito)
-    androidTestImplementation(AndroidLibs.Test.turbine)
+    testImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test.espresso:espresso-core:1.19.2")
+    androidTestImplementation("org.mockito:mockito-core:5.13.0")
+    androidTestImplementation("app.cash.turbine:turbine:1.1.0")
     androidTestImplementation("androidx.test:runner:1.6.1")
     androidTestUtil("androidx.test:orchestrator:1.6.1")
 
     // Debug
-    debugImplementation(AndroidLibs.Compose.uiTooling)
+    debugImplementation("androidx.compose.ui:ui-tooling:1.7.0")
 }
 
 kapt {
