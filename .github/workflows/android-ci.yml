@@ -26,12 +26,11 @@ jobs:
         cache: 'gradle'
 
     - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
+      uses: android-actions/setup-android@v4
       with:
-        packages: |
-          platforms;android-35
-          build-tools;35.0.0
-        accept-android-sdk-licenses: true
+        api-level: 35
+        build-tools: 35.0.0
+        ndk: false
 
     - name: Grant execute permission for gradlew
       if: always()
