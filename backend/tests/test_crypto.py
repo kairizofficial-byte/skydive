@@ -1,12 +1,24 @@
 """Tests for SkyDive Backend"""
-import pytest
-import sys
 import os
+import sys
+
+import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.security.crypto import hash_password, verify_password, create_access_token, decode_token
-from src.models.auth import UserRegister, UserLogin, generate_salt, generate_recovery_code
+from src.models.auth import (
+    UserLogin,
+    UserRegister,
+    generate_recovery_code,
+    generate_salt,
+)
+from src.security.crypto import (
+    create_access_token,
+    decode_token,
+    hash_password,
+    verify_password,
+)
+
 
 class TestCrypto:
     def test_hash_and_verify_password(self):

@@ -1,7 +1,8 @@
 import os
-from passlib.context import CryptContext
 from datetime import datetime, timedelta
-from jose import jwt, JWTError
+
+from jose import JWTError, jwt
+from passlib.context import CryptContext
 
 # Password Hashing using Argon2id
 pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")

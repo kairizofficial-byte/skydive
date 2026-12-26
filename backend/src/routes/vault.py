@@ -1,12 +1,14 @@
-from fastapi import APIRouter, Depends, HTTPException, status, Security
-from fastapi.security import OAuth2PasswordBearer, HTTPAuthorizationCredentials
-from sqlalchemy.ext.asyncio import AsyncSession
+from typing import List
+
+from fastapi import APIRouter, Depends, HTTPException, Security, status
+from fastapi.security import HTTPAuthorizationCredentials, OAuth2PasswordBearer
+from pydantic import BaseModel, ConfigDict
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from src.database.session import get_db
 from src.models.user import VaultEntry
 from src.security.crypto import decode_token
-from pydantic import BaseModel, ConfigDict
-from typing import List
 
 router = APIRouter(prefix="/vault", tags=["vault"])
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/token")
@@ -26,7 +28,9 @@ class VaultSecretResponse(BaseModel):
     nonce: str
     tag: str
 
-async def get_current_user_id(credentials: HTTPAuthorizationCredentials = Security(oauth2_scheme)) -> str:
+async def get_current_user_id(
+    credentials: HTTPAuthorizationCredentials = Security(oauth2_scheme)
+) -> str:
     token = credentials.credentials
     payload = decode_token(token)
     if not payload or "sub" not in payload:

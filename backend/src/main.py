@@ -1,9 +1,10 @@
+import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from src.database.session import init_db
 from src.routes.auth import router as auth_router
 from src.routes.vault import router as vault_router
-from src.database.session import init_db
-import uvicorn
 
 app = FastAPI(
     title="SkyDive Zero-Knowledge Vault API",

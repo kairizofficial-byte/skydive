@@ -1,7 +1,10 @@
-from sqlalchemy import Column, String, DateTime, Text
-from sqlalchemy.sql import func
-from src.database.session import Base
 import uuid
+
+from sqlalchemy import Column, DateTime, String, Text
+from sqlalchemy.sql import func
+
+from src.database.session import Base
+
 
 class User(Base):
     __tablename__ = "users"

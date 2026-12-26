@@ -1,8 +1,9 @@
 """Pytest configuration and fixtures for SkyDive Backend tests"""
-import pytest
 import asyncio
-import sys
 import os
+import sys
+
+import pytest
 
 os.environ.setdefault("JWT_SECRET", "test_jwt_secret_key_for_testing_only")
 
@@ -18,7 +19,7 @@ def event_loop():
 @pytest.fixture
 async def db_session():
     """Create a test database session"""
-    from src.database.session import engine, Base
+    from src.database.session import Base, engine
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     yield
