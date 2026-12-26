@@ -54,7 +54,8 @@ jobs:
         echo "Gradle version:"
         ./gradlew --version
         echo ""
-        ./gradlew -p android assembleDebug --no-daemon --stacktrace
+        echo "=== Trying to resolve Android plugin ==="
+        ./gradlew -p android assembleDebug --no-daemon --stacktrace --info 2>&1 | tail -200
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
