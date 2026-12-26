@@ -6,8 +6,9 @@ pluginManagement {
     }
     resolutionStrategy {
         eachPlugin {
-            if (requested.id.namespace == "com.android.tools.build") {
-                useVersion("8.4.0")
+            when (requested.id.namespace) {
+                "com.android.tools.build" -> useVersion("8.4.0")
+                "org.jetbrains.kotlin" -> useVersion("2.0.0")
             }
         }
     }
