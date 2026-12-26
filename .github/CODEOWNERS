@@ -1,0 +1,20 @@
+# SkyDive Code Owners
+# Phase 1: Login + Zero-Knowledge Vault + Foundation App
+
+# Backend
+/backend/src/models/auth.py        @owner
+/backend/src/models/user.py         @owner
+/backend/src/routes/auth.py         @owner
+/backend/src/routes/vault.py        @owner
+/backend/src/security/crypto.py     @owner
+/backend/src/database/session.py    @owner
+/backend/tests/                     @owner
+
+# Android
+/android/app/src/main/java/com/skydive/vault/MainActivity.kt     @owner
+/android/app/src/main/java/com/skydive/vault/ui/                   @owner
+/android/app/src/main/java/com/skydive/vault/vault/VaultManager.kt @owner
+
+# CI/CD
+/.github/workflows/backend-ci.yml   @owner
+/.github/workflows/android-ci.yml   @owner
