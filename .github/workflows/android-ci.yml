@@ -40,7 +40,7 @@ jobs:
         echo "=== android/build.gradle.kts ==="
         cat android/build.gradle.kts
         echo "=== Check Google Maven connectivity ==="
-        curl -sI https://dl.google.com/dl/android/maven2/com/android/application/com.android.application.gradle.plugin/8.5.0/com.android.application.gradle.plugin-8.5.0.pom | head -n 5
+        curl -sI https://dl.google.com/dl/android/maven2/com/android/application/com.android.application.gradle.plugin/8.4.0/com.android.application.gradle.plugin-8.4.0.pom | head -n 5
 
     - name: Grant execute permission for gradlew
       if: always()
