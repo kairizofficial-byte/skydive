@@ -1,0 +1,11 @@
+{
+  "tests/test_auth_routes.py::TestAuthAPI": true,
+  "tests/test_crypto.py::TestCrypto": true,
+  "tests/test_crypto.py::TestAuthModels": true,
+  "tests/test_crypto.py::TestJWT": true,
+  "tests/test_auth_routes.py::TestAuthAPI::test_register_user": true,
+  "tests/test_auth_routes.py::TestAuthAPI::test_register_duplicate_user": true,
+  "tests/test_auth_routes.py::TestAuthAPI::test_login_user": true,
+  "tests/test_auth_routes.py::TestAuthAPI::test_login_invalid_user": true,
+  "tests/test_auth_routes.py::TestAuthAPI::test_health_endpoint": true
+}
