@@ -13,11 +13,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    pool:
-      name: android
-    resources:
-      cpu: 2
-      memory: 4GB
 
     steps:
     - uses: actions/checkout@v4
@@ -29,7 +24,7 @@ jobs:
         distribution: 'temurin'
         cache: 'gradle'
 
-    - name: Setup SDK
+    - name: Setup Android SDK
       uses: android-actions/setup-android@v3
       with:
         api-level: 35
