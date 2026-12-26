@@ -31,11 +31,8 @@ android {
             jvmTarget = "17"
         }
 
-        // Build config for environment variables
-        buildConfig {
-            createField("String", "API_BASE_URL", "\"https://api.skydive.vault\"")
-            createField("boolean", "IS_DEBUG", "true")
-        }
+        buildConfigField("String", "API_BASE_URL", "\"https://api.skydive.vault\"")
+        buildConfigField("boolean", "IS_DEBUG", "true")
     }
 
     buildFeatures {
