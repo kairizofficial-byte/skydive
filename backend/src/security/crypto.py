@@ -6,7 +6,9 @@ from jose import jwt, JWTError
 # Password Hashing using Argon2id
 pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
 
-SECRET_KEY = os.getenv("JWT_SECRET", "skydive_dev_secret_key_change_in_production_32bytes")
+SECRET_KEY = os.getenv("JWT_SECRET")
+if SECRET_KEY is None:
+    raise RuntimeError("JWT_SECRET environment variable must be set")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 

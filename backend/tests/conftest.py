@@ -4,6 +4,8 @@ import asyncio
 import sys
 import os
 
+os.environ.setdefault("JWT_SECRET", "test_jwt_secret_key_for_testing_only")
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 @pytest.fixture(scope="module")
