@@ -31,12 +31,22 @@ jobs:
     - name: Accept SDK licenses
       run: yes | sdkmanager --licenses
 
+    - name: Debug Gradle & Google Maven
+      run: |
+        pwd
+        ls -la android/
+        echo "=== android/settings.gradle.kts ==="
+        cat android/settings.gradle.kts
+        echo "=== android/build.gradle.kts ==="
+        cat android/build.gradle.kts
+        echo "=== Check Google Maven connectivity ==="
+        curl -sI https://dl.google.com/dl/android/maven2/com/android/application/com.android.application.gradle.plugin/8.5.0/com.android.application.gradle.plugin-8.5.0.pom | head -n 5
+
     - name: Grant execute permission for gradlew
       if: always()
       run: chmod +x android/gradlew || true
 
     - name: Build with Gradle
-      working-directory: android
       run: |
         echo "Java version:"
         java -version
@@ -44,7 +54,7 @@ jobs:
         echo "Gradle version:"
         ./gradlew --version
         echo ""
-        ./gradlew assembleDebug --no-daemon --stacktrace
+        ./gradlew -p android assembleDebug --no-daemon --stacktrace
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
