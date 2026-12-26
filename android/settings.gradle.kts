@@ -1,11 +1,6 @@
 pluginManagement {
     repositories {
-        google {
-            content {
-                includeGroup("com.android")
-                includeGroup("org.jetbrains.kotlin")
-            }
-        }
+        google()
         mavenCentral()
         gradlePluginPortal()
     }
