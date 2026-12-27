@@ -3,9 +3,6 @@ package com.skydive.vault.ui.settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.icons.Icons
-import androidx.compose.material3.icons.filled.Close
-import androidx.compose.material3.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
