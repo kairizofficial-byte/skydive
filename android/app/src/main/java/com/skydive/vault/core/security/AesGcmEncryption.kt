@@ -12,7 +12,7 @@ class AesGcmEncryption {
 
     companion object {
         const val IV_LENGTH = 12
-        const val AUTH_TAG_LENGTH = 16
+        const val AUTH_TAG_LENGTH_BITS = 128
     }
 
     fun encrypt(plainText: String, dek: ByteArray, aad: ByteArray? = null): String {
@@ -21,25 +21,20 @@ class AesGcmEncryption {
 
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         val keySpec = SecretKeySpec(dek, "AES")
-        val paramSpec = GCMParameterSpec(AUTH_TAG_LENGTH * 8, iv, 0, IV_LENGTH)
+        val paramSpec = GCMParameterSpec(AUTH_TAG_LENGTH_BITS, iv)
 
         cipher.init(Cipher.ENCRYPT_MODE, keySpec, paramSpec)
 
         // Process AAD if provided
-        aad?.let { cipher.updateAAD(0, aad.size, it) }
+        aad?.let { cipher.updateAAD(it) }
 
         val plainBytes = plainText.toByteArray(Charsets.UTF_8)
-        cipher.doFinal(plainBytes) // Initialize output buffer
-
         val cipherText = cipher.doFinal(plainBytes)
 
-        // Prepend IV to cipher text: IV (12 bytes) + cipher text + auth tag (automatically appended)
-        val result = ByteArray(IV_LENGTH + cipherText.size + AUTH_TAG_LENGTH)
+        // Prepend IV to cipher text: IV (12 bytes) + cipher text (includes auth tag at end)
+        val result = ByteArray(IV_LENGTH + cipherText.size)
         System.arraycopy(iv, 0, result, 0, IV_LENGTH)
         System.arraycopy(cipherText, 0, result, IV_LENGTH, cipherText.size)
-
-        // Note: Android's GCM automatically appends the auth tag after doFinal()
-        // The total result is: IV || cipherText || authTag
 
         return Base64.encodeToString(result, Base64.NO_WRAP)
     }
@@ -48,24 +43,16 @@ class AesGcmEncryption {
         val combined = Base64.decode(encryptedBase64, Base64.NO_WRAP)
 
         val iv = combined.copyOfRange(0, IV_LENGTH)
-        val authTag = combined.copyOfRange(
-            IV_LENGTH + combined.size - AUTH_TAG_LENGTH,
-            combined.size
-        )
-        val cipherText = combined.copyOfRange(IV_LENGTH, combined.size - AUTH_TAG_LENGTH)
+        val cipherText = combined.copyOfRange(IV_LENGTH, combined.size)
 
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         val keySpec = SecretKeySpec(dek, "AES")
-        val paramSpec = GCMParameterSpec(AUTH_TAG_LENGTH * 8, iv, 0, IV_LENGTH)
+        val paramSpec = GCMParameterSpec(AUTH_TAG_LENGTH_BITS, iv)
 
         cipher.init(Cipher.DECRYPT_MODE, keySpec, paramSpec)
 
         // Process AAD if provided
-        aad?.let { cipher.updateAAD(0, aad.size, it) }
-
-        // Set the expected auth tag length before doFinal
-        // In Android, we need to handle this differently
-        // The cipherText already excludes the auth tag, so we just decrypt
+        aad?.let { cipher.updateAAD(it) }
 
         val plainBytes = cipher.doFinal(cipherText)
 

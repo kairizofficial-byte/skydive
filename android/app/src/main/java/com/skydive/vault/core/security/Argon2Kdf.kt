@@ -1,5 +1,8 @@
 package com.skydive.vault.core.security
 
+import android.util.Base64
+import org.bouncycastle.crypto.generators.Argon2BytesGenerator
+import org.bouncycastle.crypto.params.Argon2Parameters
 import java.security.SecureRandom
 
 class Argon2Kdf {
@@ -20,29 +23,21 @@ class Argon2Kdf {
         memoryKb: Int = 65536,
         parallelism: Int = 1
     ): ByteArray {
+        val params = Argon2Parameters.Builder(Argon2Parameters.ARGON2_id)
+            .withSalt(salt)
+            .withMemory(memoryKb)
+            .withIterations(iterations)
+            .withParallelism(parallelism)
+            .build()
+
+        val generator = Argon2BytesGenerator()
+        generator.init(params)
+
         val passwordBytes = password.toString().toByteArray(Charsets.UTF_8)
-        val saltBytes = salt
+        val derived = ByteArray(keyLength)
+        generator.generateBytes(passwordBytes, derived)
 
-        val params = javax.crypto.spec.Argon2ParameterSpec(
-            keyLength * 8, // key length in bits
-            saltBytes,
-            iterations,
-            memoryKb * 1024, // memory cost in bytes
-            parallelism
-        )
-
-        val secretKey = javax.crypto.SecretKeyFactory.getInstance("Argon2")
-            .generateSecret(params)
-
-        // Note: Android's Argon2 implementation uses SecretKeyFactory
-        // The actual key derivation is handled by the Android framework
-
-        // For backward compatibility with BouncyCastle 1.72:
-        // Use the correct API: Argon2Parameters.Builder → .withMemoryCost() → .build()
-        // But since Android has native Argon2 support, we use the framework API
-
-        // Return derived key - in practice, Android's SecretKeyFactory handles this
-        return secretKey.getEncoded()
+        return derived
     }
 
     fun generateDek(): ByteArray {
