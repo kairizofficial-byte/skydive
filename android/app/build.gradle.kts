@@ -49,6 +49,10 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.9.2")
     implementation("com.google.android.material:material:1.12.0")
 
+    // BouncyCastle for cryptographic operations
+    implementation("org.bouncycastle:bcprov-jdk18on:1.78")
+    implementation("org.bouncycastle:bcpkix-jdk18on:1.78")
+
     // Compose BOM for consistent versions
     implementation(platform("androidx.compose:compose-bom:2024.09.00"))
     implementation("androidx.compose.ui:ui")
