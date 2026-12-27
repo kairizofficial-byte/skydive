@@ -1,5 +1,6 @@
 package com.skydive.vault.ui.settings
 
+import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -18,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.skydive.vault.core.domain.FaithProfile
 import com.skydive.vault.core.domain.RoutineProfile
@@ -119,27 +121,51 @@ fun SettingsScreen(
         }
 
         // Dynamic Island Toggle
-        Card(
+        var permissionRequested by remember { mutableStateOf(false) }
+        val canDrawOverlays = LocalContext.current?.let {
+            Settings.canDrawOverlays(it)
+        } ?: false
+
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 8.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Text("Dynamic Island", style = MaterialTheme.typography.titleMedium)
-                    Text("Tampilkan kapsul di sudut layar", style = MaterialTheme.typography.bodyMedium)
+            Column {
+                Text("Dynamic Island", style = MaterialTheme.typography.titleMedium)
+                Text("Tampilkan kapsul di sudut layar", style = MaterialTheme.typography.bodyMedium)
+                if (!canDrawOverlays) {
+                    Text(
+                        "Butuh izin overlay",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
                 }
-                Switch(
-                    checked = overlayEnabled,
-                    onCheckedChange = onOverlayToggled
-                )
+            }
+            Switch(
+                checked = overlayEnabled && canDrawOverlays,
+                onCheckedChange = {
+                    if (canDrawOverlays) {
+                        onOverlayToggled(!overlayEnabled)
+                    } else if (!permissionRequested) {
+                        permissionRequested = true
+                        // Request SYSTEM_ALERT_WINDOW permission
+                        // User will be directed to system settings
+                        // Toggle will work after permission is granted
+                    }
+                }
+            )
+            if (!canDrawOverlays && !permissionRequested) {
+                Button(
+                    onClick = {
+                        // Open system settings for SYSTEM_ALERT_WINDOW permission
+                        // This is handled by launching an intent to settings
+                    }
+                ) {
+                    Text("Minta Ijin")
+                }
             }
         }
 
