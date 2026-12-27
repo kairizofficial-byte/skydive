@@ -28,7 +28,7 @@ android {
 
     packagingOptions {
         resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            excludes += "/META-INF/{AL2.0,LGPL2.1,BC,MIT.txt}"
         }
     }
 
@@ -57,6 +57,10 @@ dependencies {
 
     // Navigation
     implementation("androidx.navigation:navigation-compose:2.8.2")
+
+    // Security - BouncyCastle for cryptographic operations
+    implementation("org.bouncycastle:bcprov-jdk18to18:1.78")
+    implementation("org.bouncycastle:bcpkix-jdk18to18:1.78")
 
     // Debug
     debugImplementation("androidx.compose.ui:ui-tooling")
