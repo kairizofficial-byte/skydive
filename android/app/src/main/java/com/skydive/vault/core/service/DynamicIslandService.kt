@@ -17,7 +17,7 @@ import com.skydive.vault.R
 class DynamicIslandService : Service() {
 
     private var notificationId = 1001
-    private var overlayView: WindowManager.LayoutParams? = null
+    private var overlayView: android.view.View? = null
     private var windowManager: WindowManager? = null
 
     override fun onCreate() {
@@ -43,8 +43,8 @@ class DynamicIslandService : Service() {
         remoteViews.setTextViewText(R.id.island_subtitle, "Active")
 
         val notification = NotificationCompat.Builder(this, channelId)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setColor(Color.parseColor("#FF6B35"))
+            .setSmallIcon(R.drawable.ic_launcher)
+            .setColorizedColor(Color.parseColor("#5FD4FBA3"))
             .setCustomContentView(remoteViews)
             .setOnlyAlertOnce(true)
             .build()

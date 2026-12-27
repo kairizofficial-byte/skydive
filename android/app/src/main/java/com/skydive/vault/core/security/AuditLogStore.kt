@@ -188,7 +188,7 @@ data class AuditEntry(
 
 private fun getGenesisHash(): String = "0000000000000000000000000000000000000000000000000000000000000000"
 
-internal fun AuditLogStore.Companion.calculateEntryHashInternal(entry: AuditEntry): String {
+internal fun calculateEntryHashInternal(entry: AuditEntry): String {
     val json = Gson().toJson(entry)
     val digest = MessageDigest.getInstance("SHA-256")
     val hashBytes = digest.digest(json.toByteArray())
