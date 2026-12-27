@@ -6,6 +6,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.skydive.vault.core.faith.FaithProfile
+import com.skydive.vault.core.domain.RoutineProfile
 import com.skydive.vault.ui.feature.onboarding.LoginScreen
 import com.skydive.vault.ui.feature.onboarding.OnboardingScreen
 import com.skydive.vault.ui.feature.vault.VaultMainScreen
@@ -23,8 +25,8 @@ fun SkyDiveNavHost(
     ) {
         composable("onboarding") {
             OnboardingScreen(
-                onFaithSelected = { /* TODO: Store via ViewModel/DataStore */ },
-                onRoutineSelected = { /* TODO: Store via ViewModel/DataStore */ },
+                selectedProfile = com.skydive.vault.core.faith.FaithProfile.ISLAM,
+                onSelectProfile = { /* TODO: Store via ViewModel/DataStore */ },
                 onComplete = { navController.navigate("vault") }
             )
         }
