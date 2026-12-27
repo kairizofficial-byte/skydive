@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.SkyDive" parent="Theme.Material3.DayNight">
+    <style name="Theme.SkyDive" parent="Theme.Material3">
         <item name="colorPrimary">@color/purple_200</item>
         <item name="colorPrimaryVariant">@color/purple_700</item>
         <item name="colorOnPrimary">@color/black</item>
     </style>
 
-    <style name="Theme.SkyDive.WindowEmpty" parent="Theme.Material3.DayNight">
+    <style name="Theme.SkyDive.WindowEmpty" parent="Theme.Material3">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
     </style>
