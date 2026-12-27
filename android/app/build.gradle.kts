@@ -59,8 +59,8 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.8.2")
 
     // Security - BouncyCastle for cryptographic operations
-    implementation("org.bouncycastle:bcprov-jdk18to18:1.78")
-    implementation("org.bouncycastle:bcpkix-jdk18to18:1.77") // 1.77 available in Maven Central
+    implementation("org.bouncycastle:bcprov-jdk18to18:1.77")
+    implementation("org.bouncycastle:bcpkix-jdk18to18:1.77")
 
     // Debug
     debugImplementation("androidx.compose.ui:ui-tooling")
