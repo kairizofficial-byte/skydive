@@ -38,6 +38,7 @@ object AuditLogStore {
     }
 
     /** Log an audit entry with hash chaining */
+    @JvmSynchronized
     fun logAction(
         action: Action,
         actor: String,
@@ -81,9 +82,10 @@ object AuditLogStore {
     }
 
     /** Read the last entry from the log */
+    @JvmSynchronized
     fun readLastEntry(): AuditEntry? {
         val file = File(LOG_FILE_PATH)
-        if (!file.exists() || file.length() == 0L) {
+        if (!file.exists() || file.length() == 0) {
             return null
         }
 
@@ -94,9 +96,10 @@ object AuditLogStore {
     }
 
     /** Verify the entire audit log integrity */
+    @JvmSynchronized
     fun verifyIntegrity(): Boolean {
         val file = File(LOG_FILE_PATH)
-        if (!file.exists() || file.length() == 0L) {
+        if (!file.exists() || file.length() == 0) {
             return true // Empty log is valid
         }
 
@@ -129,6 +132,7 @@ object AuditLogStore {
     }
 
     /** Calculate SHA-256 hash of an audit entry */
+    @JvmSynchronized
     private fun calculateEntryHash(entry: AuditEntry): String {
         val json = gson.toJson(entry)
         val digest = MessageDigest.getInstance("SHA-256")
