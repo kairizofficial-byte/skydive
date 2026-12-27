@@ -31,35 +31,18 @@ jobs:
     - name: Accept SDK licenses
       run: yes | sdkmanager --licenses
 
-    - name: Debug Gradle & Google Maven
-      run: |
-        pwd
-        ls -la android/
-        echo "=== android/settings.gradle.kts ==="
-        cat android/settings.gradle.kts
-        echo "=== android/build.gradle.kts ==="
-        cat android/build.gradle.kts
-        echo "=== Check Google Maven connectivity ==="
-        curl -sI https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/8.4.0/gradle-8.4.0.pom | head -n 5
-
     - name: Grant execute permission for gradlew
       if: always()
       run: chmod +x android/gradlew || true
 
     - name: Build with Gradle
       run: |
-        echo "Java version:"
-        java -version
-        echo ""
-        echo "Gradle version:"
-        ./gradlew --version
-        echo ""
-        echo "=== Trying to resolve Android plugin ==="
-        ./gradlew -p android assembleDebug --no-daemon --stacktrace --info 2>&1 | tail -200
+        cd android
+        ./gradlew assembleDebug --no-daemon
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
         name: skydive-debug-apk
-        path: android/app/build/outputs/apk/debug/*.apk
+        path: app/build/outputs/apk/debug/*.apk
         retention-days: 7
