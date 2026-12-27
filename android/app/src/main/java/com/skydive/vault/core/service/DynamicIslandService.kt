@@ -2,6 +2,8 @@ package com.skydive.vault.core.service
 
 import android.app.Notification
 import android.app.Service
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
@@ -10,7 +12,6 @@ import android.view.Gravity
 import android.view.WindowManager
 import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
 import com.skydive.vault.R
 
 class DynamicIslandService : Service() {
@@ -27,20 +28,21 @@ class DynamicIslandService : Service() {
 
         // Create notification channel for Android O+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val importance = android.app.NotificationManager.IMPORTANCE_LOW
-            val channel = android.app.NotificationChannel(
+            val importance = NotificationManager.IMPORTANCE_LOW
+            val channel = NotificationChannel(
                 channelId,
                 channelName,
                 importance
             )
-            getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+            val manager = getSystemService(NotificationManager::class.java)
+            manager.createNotificationChannel(channel)
         }
 
-        val remoteViews = RemoteViews(applicationContext, R.layout.dynamic_island_layout)
+        val remoteViews = RemoteViews(packageName, R.layout.dynamic_island_layout)
         remoteViews.setTextViewText(R.id.island_title, "SkyDive")
         remoteViews.setTextViewText(R.id.island_subtitle, "Active")
 
-        val notification = NotificationCompat.Builder(applicationContext, channelId)
+        val notification = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setColor(Color.parseColor("#FF6B35"))
             .setCustomContentView(remoteViews)
@@ -62,7 +64,7 @@ class DynamicIslandService : Service() {
         overlayView = null
     }
 
-    override fun onBind(intent: Intent): IBinder? {
+    override fun onBind(intent: Intent): android.os.IBinder? {
         return null
     }
 }

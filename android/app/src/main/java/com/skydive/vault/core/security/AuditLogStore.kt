@@ -1,5 +1,7 @@
 package com.skydive.vault.core.security
 
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import java.io.File
 import java.security.MessageDigest
 import java.time.Instant
@@ -25,6 +27,8 @@ object AuditLogStore {
 
     /** Path to the audit log file (internal storage, not backed up) */
     private const val LOG_FILE_PATH = "/data/data/com.skydive.vault/files/audit_log.jsonl"
+
+    private val gson = Gson()
 
     /** Actions that can be logged */
     enum class Action(val value: String) {
@@ -126,7 +130,7 @@ object AuditLogStore {
     }
 
     /** Calculate SHA-256 hash of an audit entry */
-    private fun calculateEntryHash(entry: AuditEntry): String {
+    fun calculateEntryHash(entry: AuditEntry): String {
         val json = gson.toJson(entry)
         val digest = MessageDigest.getInstance("SHA-256")
         val hashBytes = digest.digest(json.toByteArray())
@@ -146,9 +150,6 @@ object AuditLogStore {
         }
         return hex.toString()
     }
-
-    /** Gson instance for JSON serialization */
-    private val gson = com.google.gson.Gson()
 }
 
 /** Data class representing a single audit log entry */
@@ -169,7 +170,7 @@ data class AuditEntry(
     var details: String = "",
 
     /** Previous entry's hash (or genesis hash for first entry) */
-    var prevHash: String = GENESIS_HASH,
+    var prevHash: String = "",
 
     /** This entry's SHA-256 hash */
     var entryHash: String = ""
@@ -178,11 +179,13 @@ data class AuditEntry(
     fun getChainLink(): String = "$prevHash->$entryHash"
 
     /** Check if this entry is the first (genesis) entry */
-    fun isGenesis(): Boolean = entryHash == calculateEntryHash(this) && prevHash == GENESIS_HASH
+    fun isGenesis(): Boolean = entryHash == AuditLogStore.calculateEntryHash(this) && prevHash == getGenesisHash()
 }
 
-private fun calculateEntryHash(entry: AuditEntry): String {
-    val json = com.google.gson.Gson().toJson(entry)
+private fun getGenesisHash(): String = "0000000000000000000000000000000000000000000000000000000000000000"
+
+fun calculateEntryHashForTesting(entry: AuditEntry): String {
+    val json = Gson().toJson(entry)
     val digest = MessageDigest.getInstance("SHA-256")
     val hashBytes = digest.digest(json.toByteArray())
     return hashBytes.joinToString("") { "%02x".format(it) }
