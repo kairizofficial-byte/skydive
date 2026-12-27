@@ -1,10 +1,7 @@
 package com.skydive.vault.core.security
 
 import java.io.File
-import java.security.MessageDigest
 import java.time.Instant
-import javax.crypto.Mac
-import javax.crypto.spec.SecretKeySpec
 
 /**
  * Append-only hash-chained audit log store.
@@ -84,9 +81,6 @@ object AuditLogStore {
 
         // Append line (atomic append)
         File(file.path).appendText("$line\n")
-
-        // Maintain max 1000 entries (trim if needed)
-        trimOldEntries(file)
     }
 
     /** Read the last entry from the log */
@@ -169,31 +163,17 @@ object AuditLogStore {
         return bytesToHex(hashBytes)
     }
 
-    /** Convert byte array to hex string */
-    private fun bytesToHex(bytes: ByteArray): String = {
-        val hexChars = charArrayOf(
-            '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
-            'A', 'B', 'C', 'D', 'E', 'F'
-        )
-        val hex = StringBuilder(bytes.size * 2)
-        for (byte in bytes) {
-            hex.append(hexChars[(byte and 0xF0) shr 4])
-            hex.append(hexChars[byte and 0x0F])
-        }
-        return hex.toString()
-    }
-
     /** Gson converter helpers */
-    private val gson = java.text.JsonAdapterFactory()
+    private val gson = com.google.gson.Gson()
 
     @JvmSynchronized
     private fun gsonToJson(obj: Any): String {
-        return com.google.gson.Gson().toJson(obj)
+        return gson.toJson(obj)
     }
 
     @JvmSynchronized
     private fun jsonToGson(json: String, clazz: Class<AuditEntry>): AuditEntry? {
-        return com.google.gson.Gson().fromJson(json, clazz)
+        return gson.fromJson(json, clazz)
     }
 }
 
