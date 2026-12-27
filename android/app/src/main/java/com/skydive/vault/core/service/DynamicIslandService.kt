@@ -1,11 +1,8 @@
 package com.skydive.vault.core.service
 
-import android.app.ForegroundService
-import android.app.Notification
-import android.content.Context
-import android.graphics.BitmapFactory
+import android.app.Service
+import android.content.Intent
 import android.graphics.Color
-import android.os.Build
 import android.os.IBinder
 import android.view.Gravity
 import android.view.WindowManager
@@ -13,11 +10,7 @@ import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import com.skydive.vault.R
 
-@ForegroundService(
-    name = "com.skydive.vault.core.service.DynamicIslandService",
-    description = "Dynamic Island capsule overlay service"
-)
-class DynamicIslandService : android.app.Service() {
+class DynamicIslandService : Service() {
 
     private var notificationId = 1001
     private var overlayView: WindowManager.LayoutParams? = null
@@ -65,7 +58,6 @@ class DynamicIslandService : android.app.Service() {
         val remoteViews = RemoteViews applicationContext.layout R.layout.dynamic_island_layout
         remoteViews.setTextViewText(R.id.island_title, "SkyDive")
         remoteViews.setTextViewText(R.id.island_subtitle, "Active")
-        remoteViews.setInt(R.id.island_background, "setBackgroundColor", Color.parseColor("#FF6B35"))
 
         return NotificationCompat.Builder(applicationContext, channelId)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
