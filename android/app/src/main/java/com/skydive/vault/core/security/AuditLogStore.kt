@@ -54,7 +54,7 @@ object AuditLogStore {
         val timestamp = Instant.now().toString()
         val entry = AuditEntry(
             timestamp = timestamp,
-            action = action,
+            action = action.value,
             actor = actor,
             target = target,
             details = details,
@@ -81,7 +81,7 @@ object AuditLogStore {
     /** Read the last entry from the log */
     fun readLastEntry(): AuditEntry? {
         val file = File(LOG_FILE_PATH)
-        if (!file.exists() || file.length() == 0) {
+        if (!file.exists() || file.length() == 0L) {
             return null
         }
 
@@ -94,7 +94,7 @@ object AuditLogStore {
     /** Verify the entire audit log integrity */
     fun verifyIntegrity(): Boolean {
         val file = File(LOG_FILE_PATH)
-        if (!file.exists() || file.length() == 0) {
+        if (!file.exists() || file.length() == 0L) {
             return true // Empty log is valid
         }
 
