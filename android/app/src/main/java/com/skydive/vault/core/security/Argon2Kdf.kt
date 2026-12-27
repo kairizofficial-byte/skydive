@@ -21,7 +21,7 @@ class Argon2Kdf {
     ): ByteArray {
         val params = Argon2Parameters.Builder(Argon2Parameters.ARGON2_id)
             .withSalt(salt)
-            .withMemoryCost(CryptoConstants.ARGON2_MEMORY_COST)
+            .withMemory(CryptoConstants.ARGON2_MEMORY_COST)
             .withIterations(CryptoConstants.ARGON2_ITERATIONS)
             .withParallelism(CryptoConstants.ARGON2_PARALLELISM)
             .build()
