@@ -3,7 +3,7 @@ package com.skydive.vault.core.security
 import android.util.Base64
 import org.bouncycastle.crypto.CipherParameters
 import org.bouncycastle.crypto.engines.AESEngine
-import org.bouncycastle.crypto.modes GCMBlockCipher
+import org.bouncycastle.crypto.modes.GCMBlockCipher
 import org.bouncycastle.crypto.params.KeyParameter
 import org.bouncycastle.crypto.params.ParametersWithIV
 import java.nio.ByteBuffer
