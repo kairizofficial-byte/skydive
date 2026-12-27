@@ -62,6 +62,9 @@ dependencies {
     implementation("org.bouncycastle:bcprov-jdk18on:1.72")
     implementation("org.bouncycastle:bcpkix-jdk18on:1.72")
 
+    // DataStore for preferences
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
+
     // Debug
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
