@@ -27,12 +27,14 @@ object AuditLogStore {
     private const val LOG_FILE_PATH = "/data/data/com.skydive.vault/files/audit_log.jsonl"
 
     /** Actions that can be logged */
-    enum class Action(val value: String) {
+    enum class Action {
         ADD("ADD"),
         UPDATE("UPDATE"),
         DELETE("DELETE"),
         SYNC("SYNC"),
         PERMISSION_CHANGE("PERMISSION_CHANGE");
+
+        override fun toString(): String = value
     }
 
     /** Log an audit entry with hash chaining */
@@ -54,7 +56,7 @@ object AuditLogStore {
         val timestamp = Instant.now().toString()
         val entry = AuditEntry(
             timestamp = timestamp,
-            action = action.value,
+            action = action,
             actor = actor,
             target = target,
             details = details,
