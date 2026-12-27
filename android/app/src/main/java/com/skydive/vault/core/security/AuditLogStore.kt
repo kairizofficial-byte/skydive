@@ -27,18 +27,15 @@ object AuditLogStore {
     private const val LOG_FILE_PATH = "/data/data/com.skydive.vault/files/audit_log.jsonl"
 
     /** Actions that can be logged */
-    enum class Action {
+    enum class Action(val value: String) {
         ADD("ADD"),
         UPDATE("UPDATE"),
         DELETE("DELETE"),
         SYNC("SYNC"),
         PERMISSION_CHANGE("PERMISSION_CHANGE");
-
-        override fun toString(): String = value
     }
 
     /** Log an audit entry with hash chaining */
-    @JvmSynchronized
     fun logAction(
         action: Action,
         actor: String,
@@ -57,7 +54,7 @@ object AuditLogStore {
         val timestamp = Instant.now().toString()
         val entry = AuditEntry(
             timestamp = timestamp,
-            action = action,
+            action = action.value,
             actor = actor,
             target = target,
             details = details,
@@ -78,28 +75,25 @@ object AuditLogStore {
         file.parentFile.mkdirs()
 
         // Append line (atomic append)
-        File(file.path).appendText("$json\n")
+        file.appendText("$json\n")
     }
 
     /** Read the last entry from the log */
-    @JvmSynchronized
     fun readLastEntry(): AuditEntry? {
         val file = File(LOG_FILE_PATH)
-        if (!file.exists() || file.length() == 0) {
+        if (!file.exists() || file.length() == 0L) {
             return null
         }
 
         val lines = file.readLines()
-        return lines.lastOrNull().let { line ->
-            gson.fromJson(line, AuditEntry::class.java)
-        }
+        val lastLine = lines.lastOrNull() ?: return null
+        return gson.fromJson(lastLine, AuditEntry::class.java)
     }
 
     /** Verify the entire audit log integrity */
-    @JvmSynchronized
     fun verifyIntegrity(): Boolean {
         val file = File(LOG_FILE_PATH)
-        if (!file.exists() || file.length() == 0) {
+        if (!file.exists() || file.length() == 0L) {
             return true // Empty log is valid
         }
 
@@ -132,7 +126,6 @@ object AuditLogStore {
     }
 
     /** Calculate SHA-256 hash of an audit entry */
-    @JvmSynchronized
     private fun calculateEntryHash(entry: AuditEntry): String {
         val json = gson.toJson(entry)
         val digest = MessageDigest.getInstance("SHA-256")
@@ -141,15 +134,15 @@ object AuditLogStore {
     }
 
     /** Convert byte array to hex string */
-    private fun bytesToHex(bytes: ByteArray): String = {
+    private fun bytesToHex(bytes: ByteArray): String {
         val hexChars = charArrayOf(
             '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
             'A', 'B', 'C', 'D', 'E', 'F'
         )
         val hex = StringBuilder(bytes.size * 2)
         for (byte in bytes) {
-            hex.append(hexChars[(byte and 0xF0) shr 4])
-            hex.append(hexChars[byte and 0x0F])
+            hex.append(hexChars[(byte.toInt() and 0xF0) shr 4])
+            hex.append(hexChars[byte.toInt() and 0x0F])
         }
         return hex.toString()
     }
@@ -164,7 +157,7 @@ data class AuditEntry(
     var timestamp: String = Instant.now().toString(),
 
     /** Action type: ADD, UPDATE, DELETE, SYNC, PERMISSION_CHANGE */
-    var action: AuditLogStore.Action = AuditLogStore.Action.ADD,
+    var action: String = AuditLogStore.Action.ADD.value,
 
     /** Actor: user ID or system component */
     var actor: String = "",
@@ -182,12 +175,15 @@ data class AuditEntry(
     var entryHash: String = ""
 ) {
     /** Get the hash chain link for this entry */
-    fun getChainLink(): String {
-        "$prevHash->$entryHash"
-    }
+    fun getChainLink(): String = "$prevHash->$entryHash"
 
     /** Check if this entry is the first (genesis) entry */
-    fun isGenesis(): Boolean {
-        entryHash == calculateEntryHash(this) && prevHash == GENESIS_HASH
-    }
+    fun isGenesis(): Boolean = entryHash == calculateEntryHash(this) && prevHash == GENESIS_HASH
+}
+
+private fun calculateEntryHash(entry: AuditEntry): String {
+    val json = com.google.gson.Gson().toJson(entry)
+    val digest = MessageDigest.getInstance("SHA-256")
+    val hashBytes = digest.digest(json.toByteArray())
+    return hashBytes.joinToString("") { "%02x".format(it) }
 }
