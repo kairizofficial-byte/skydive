@@ -23,12 +23,14 @@ class AesGcmEncryption {
         val paramsWithIV: CipherParameters = ParametersWithIV(keyParam, iv, 0, iv.size)
         cipher.init(true, paramsWithIV)
 
-        // Add AAD if provided
+        // Add AAD if provided (update takes: input, inOff, outLen)
         aad?.let { cipher.update(it, 0, it.size) }
 
         val plainBytes = plainText.toByteArray(Charsets.UTF_8)
+        // outputSize returns maximum cipher text length
         val cipherText = ByteArray(cipher.outputSize(plainBytes.size))
 
+        // update takes (input, inOff, outLen): returns number of bytes written
         val offset = cipher.update(plainBytes, 0, plainBytes.size, cipherText)
         val total = offset + cipher.doFinal(cipherText, offset)
 
@@ -56,6 +58,8 @@ class AesGcmEncryption {
         aad?.let { cipher.update(it, 0, it.size) }
 
         val plainText = ByteArray(cipher.outputSize(cipherText.size))
+
+        // update takes (input, inOff, outLen): returns number of bytes written
         val offset = cipher.update(cipherText, 0, cipherText.size, plainText)
         val total = offset + cipher.doFinal(plainText, offset)
 

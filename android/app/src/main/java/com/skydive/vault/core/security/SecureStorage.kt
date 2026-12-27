@@ -15,6 +15,10 @@ class SecureStorage(private val context: Context) {
             .apply()
     }
 
+    fun edit(): android.content.SharedPreferences.Editor {
+        return prefs.edit()
+    }
+
     fun retrieveMasterKey(): String? {
         return prefs.getString("encrypted_dek", null)
     }
@@ -65,5 +69,9 @@ class SecureStorage(private val context: Context) {
 
     fun isEmpty(): Boolean {
         return prefs.all.isEmpty()
+    }
+
+    fun getBoolean(key: String, default: Boolean = false): Boolean {
+        return prefs.getBoolean(key, default)
     }
 }
