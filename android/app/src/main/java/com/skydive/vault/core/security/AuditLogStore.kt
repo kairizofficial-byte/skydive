@@ -1,6 +1,7 @@
 package com.skydive.vault.core.security
 
 import java.io.File
+import java.security.MessageDigest
 import java.time.Instant
 
 /**
@@ -33,9 +34,6 @@ object AuditLogStore {
         SYNC("SYNC"),
         PERMISSION_CHANGE("PERMISSION_CHANGE");
 
-        val value: String
-        init { this.value = value }
-
         override fun toString(): String = value
     }
 
@@ -66,7 +64,7 @@ object AuditLogStore {
             prevHash = prevHash
         )
 
-        // Calculate entry hash
+        // Calculate entry hash (SHA-256 of the JSON representation)
         val entryHash = calculateEntryHash(entry)
 
         // Update entry with its own hash
@@ -74,13 +72,13 @@ object AuditLogStore {
 
         // Append to file
         val file = File(LOG_FILE_PATH)
-        val line = gsonToJson(finalEntry)
+        val json = gson.toJson(finalEntry)
 
         // Ensure directory exists
         file.parentFile.mkdirs()
 
         // Append line (atomic append)
-        File(file.path).appendText("$line\n")
+        File(file.path).appendText("$json\n")
     }
 
     /** Read the last entry from the log */
@@ -93,7 +91,7 @@ object AuditLogStore {
 
         val lines = file.readLines()
         return lines.lastOrNull().let { line ->
-            jsonToGson(line, AuditEntry::class.java)
+            gson.fromJson(line, AuditEntry::class.java)
         }
     }
 
@@ -113,7 +111,7 @@ object AuditLogStore {
         var expectedHash = GENESIS_HASH
 
         for (line in lines) {
-            val entry = jsonToGson(line, AuditEntry::class.java) ?: return false
+            val entry = gson.fromJson(line, AuditEntry::class.java) ?: return false
 
             // Check that prevHash matches expected
             if (entry.prevHash != expectedHash) {
@@ -133,48 +131,31 @@ object AuditLogStore {
         return true
     }
 
-    /** Trim old entries to keep file manageable */
-    @JvmSynchronized
-    private fun trimOldEntries(file: File) {
-        val lines = file.readLines()
-        val maxEntries = 1000
-
-        if (lines.size <= maxEntries) {
-            return
-        }
-
-        // Keep only the last maxEntries entries
-        val trimmed = lines.drop(lines.size - maxEntries)
-        file.writeText(trimmed.joinToString("\n") + "\n")
-    }
-
     /** Calculate SHA-256 hash of an audit entry */
     @JvmSynchronized
     private fun calculateEntryHash(entry: AuditEntry): String {
-        val json = gsonToJson(entry)
-        val mac = Mac.getInstance("HmacSHA256")
-        // Use a secret key for the HMAC - this is internal, not user-facing
-        val secretKey = SecretKeySpec(
-            "skydive-audit-internal-key".toByteArray(),
-            "HmacSHA256"
-        )
-        mac.init(secretKey)
-        val hashBytes = mac.doFinal(json.toByteArray())
+        val json = gson.toJson(entry)
+        val digest = MessageDigest.getInstance("SHA-256")
+        val hashBytes = digest.digest(json.toByteArray())
         return bytesToHex(hashBytes)
     }
 
-    /** Gson converter helpers */
+    /** Convert byte array to hex string */
+    private fun bytesToHex(bytes: ByteArray): String = {
+        val hexChars = charArrayOf(
+            '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+            'A', 'B', 'C', 'D', 'E', 'F'
+        )
+        val hex = StringBuilder(bytes.size * 2)
+        for (byte in bytes) {
+            hex.append(hexChars[(byte and 0xF0) shr 4])
+            hex.append(hexChars[byte and 0x0F])
+        }
+        return hex.toString()
+    }
+
+    /** Gson instance for JSON serialization */
     private val gson = com.google.gson.Gson()
-
-    @JvmSynchronized
-    private fun gsonToJson(obj: Any): String {
-        return gson.toJson(obj)
-    }
-
-    @JvmSynchronized
-    private fun jsonToGson(json: String, clazz: Class<AuditEntry>): AuditEntry? {
-        return gson.fromJson(json, clazz)
-    }
 }
 
 /** Data class representing a single audit log entry */
