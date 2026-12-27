@@ -44,6 +44,6 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: SkyDive-0.1.0-debug
-        path: android/app/build/outputs/apk/debug/*.apk
+        path: app/build/outputs/apk/debug/*.apk
         if-no-files-found: error
         retention-days: 7
