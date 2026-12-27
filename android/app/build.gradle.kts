@@ -45,6 +45,7 @@ android {
 dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.2")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.2")
     implementation("androidx.activity:activity-compose:1.9.2")
     implementation("com.google.android.material:material:1.12.0")
 
@@ -58,10 +59,7 @@ dependencies {
     // Navigation
     implementation("androidx.navigation:navigation-compose:2.8.2")
 
-    // Security - BouncyCastle for cryptographic operations
-    implementation("org.bouncycastle:bcprov-jdk18on:1.72")
-    implementation("org.bouncycastle:bcpkix-jdk18on:1.72")
-
+    
     // DataStore for preferences
     implementation("androidx.datastore:datastore-preferences:1.1.1")
 

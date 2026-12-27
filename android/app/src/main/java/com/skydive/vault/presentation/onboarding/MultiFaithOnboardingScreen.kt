@@ -15,6 +15,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -69,8 +70,9 @@ fun MultiFaithOnboardingScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             LazyColumn(
-                modifier = Modifier.weight(1f),
-                horizontalPadding = 16.dp
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 16.dp)
             ) {
                 items(profiles) { profile ->
                     ProfileCard(

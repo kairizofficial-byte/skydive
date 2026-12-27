@@ -8,7 +8,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.FilledButton
+import androidx.compose.material3.Button
 import androidx.compose.material3.icons.Icons
 import androidx.compose.material3.icons.filled.Close
 import androidx.compose.material3.icons.filled.Settings
@@ -91,7 +91,7 @@ fun SettingsScreen(
                         Text("Agama/Kepercayaan", style = MaterialTheme.typography.titleMedium)
                         Text(currentFaith.displayName, style = MaterialTheme.typography.bodyMedium)
                     }
-                    FilledButton(onClick = { showingFaithDialog = true }) {
+                    Button(onClick = { showingFaithDialog = true }) {
                         Text("Ganti")
                     }
                 }
@@ -115,7 +115,7 @@ fun SettingsScreen(
                         Text("Rutinitas", style = MaterialTheme.typography.titleMedium)
                         Text(currentRoutine.displayName, style = MaterialTheme.typography.bodyMedium)
                     }
-                    FilledButton(onClick = { showingRoutineDialog = true }) {
+                    Button(onClick = { showingRoutineDialog = true }) {
                         Text("Ganti")
                     }
                 }
@@ -171,7 +171,7 @@ fun SettingsScreen(
                     }
                 },
                 confirmButton = {
-                    FilledButton(onClick = { showingFaithDialog = false }) {
+                    Button(onClick = { showingFaithDialog = false }) {
                         Text("Batal")
                     }
                 }
@@ -200,7 +200,7 @@ fun SettingsScreen(
                     }
                 },
                 confirmButton = {
-                    FilledButton(onClick = { showingRoutineDialog = false }) {
+                    Button(onClick = { showingRoutineDialog = false }) {
                         Text("Batal")
                     }
                 }
