@@ -44,7 +44,6 @@ class DynamicIslandService : Service() {
 
         val notification = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(R.drawable.ic_launcher)
-            .setColorizedColor(Color.parseColor("#5FD4FBA3"))
             .setCustomContentView(remoteViews)
             .setOnlyAlertOnce(true)
             .build()

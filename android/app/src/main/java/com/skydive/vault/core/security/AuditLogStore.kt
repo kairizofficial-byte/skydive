@@ -154,6 +154,14 @@ object AuditLogStore {
         }
         return hex.toString()
     }
+
+    /** Calculate SHA-256 hash for an audit entry (used by AuditEntry.isGenesis) */
+    fun calculateHash(entry: AuditEntry): String {
+        val json = gson.toJson(entry.copy(entryHash = ""))
+        val digest = MessageDigest.getInstance("SHA-256")
+        val hashBytes = digest.digest(json.toByteArray())
+        return hashBytes.joinToString("") { "%02x".format(it) }
+    }
 }
 
 /** Data class representing a single audit log entry */
@@ -183,14 +191,5 @@ data class AuditEntry(
     fun getChainLink(): String = "$prevHash->$entryHash"
 
     /** Check if this entry is the first (genesis) entry */
-    fun isGenesis(): Boolean = entryHash == AuditLogStore.calculateEntryHashInternal(this) && prevHash == getGenesisHash()
-}
-
-private fun getGenesisHash(): String = "0000000000000000000000000000000000000000000000000000000000000000"
-
-internal fun calculateEntryHashInternal(entry: AuditEntry): String {
-    val json = Gson().toJson(entry)
-    val digest = MessageDigest.getInstance("SHA-256")
-    val hashBytes = digest.digest(json.toByteArray())
-    return hashBytes.joinToString("") { "%02x".format(it) }
+    fun isGenesis(): Boolean = entryHash == AuditLogStore.calculateHash(this) && prevHash == "0000000000000000000000000000000000000000000000000000000000000000"
 }
