@@ -29,7 +29,7 @@ class AesGcmEncryption {
         val plainBytes = plainText.toByteArray(Charsets.UTF_8)
         val cipherText = ByteArray(cipher.outputSize(plainBytes.size))
 
-        val offset = cipher.update(plainBytes, 0, plainBytes.size, cipherText, 0)
+        val offset = cipher.update(plainBytes, 0, plainBytes.size, cipherText)
         val total = offset + cipher.doFinal(cipherText, offset)
 
         // Prepend IV to cipher text: IV (12 bytes) + cipher text + auth tag
@@ -56,7 +56,7 @@ class AesGcmEncryption {
         aad?.let { cipher.update(it, 0, it.size) }
 
         val plainText = ByteArray(cipher.outputSize(cipherText.size))
-        val offset = cipher.update(cipherText, 0, cipherText.size, plainText, 0)
+        val offset = cipher.update(cipherText, 0, cipherText.size, plainText)
         val total = offset + cipher.doFinal(plainText, offset)
 
         return String(plainText, 0, total, Charsets.UTF_8)
