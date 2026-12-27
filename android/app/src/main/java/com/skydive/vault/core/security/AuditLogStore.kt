@@ -1,7 +1,5 @@
 package com.skydive.vault.core.security
 
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import java.io.File
 import java.security.MessageDigest
 import java.time.Instant
@@ -28,19 +26,19 @@ object AuditLogStore {
     /** Path to the audit log file (internal storage, not backed up) */
     private const val LOG_FILE_PATH = "/data/data/com.skydive.vault/files/audit_log.jsonl"
 
-    private val gson = Gson()
-
     /** Actions that can be logged */
-    enum class Action(val value: String) {
+    enum class Action {
         ADD("ADD"),
         UPDATE("UPDATE"),
         DELETE("DELETE"),
         SYNC("SYNC"),
         PERMISSION_CHANGE("PERMISSION_CHANGE");
+
+        override fun toString(): String = value
     }
 
     /** Log an audit entry with hash chaining */
-    @Synchronized
+    @JvmSynchronized
     fun logAction(
         action: Action,
         actor: String,
@@ -59,7 +57,7 @@ object AuditLogStore {
         val timestamp = Instant.now().toString()
         val entry = AuditEntry(
             timestamp = timestamp,
-            action = action.value,
+            action = action,
             actor = actor,
             target = target,
             details = details,
@@ -80,27 +78,28 @@ object AuditLogStore {
         file.parentFile.mkdirs()
 
         // Append line (atomic append)
-        file.appendText("$json\n")
+        File(file.path).appendText("$json\n")
     }
 
     /** Read the last entry from the log */
-    @Synchronized
+    @JvmSynchronized
     fun readLastEntry(): AuditEntry? {
         val file = File(LOG_FILE_PATH)
-        if (!file.exists() || file.length() == 0L) {
+        if (!file.exists() || file.length() == 0) {
             return null
         }
 
         val lines = file.readLines()
-        val lastLine = lines.lastOrNull() ?: return null
-        return gson.fromJson(lastLine, AuditEntry::class.java)
+        return lines.lastOrNull().let { line ->
+            gson.fromJson(line, AuditEntry::class.java)
+        }
     }
 
     /** Verify the entire audit log integrity */
-    @Synchronized
+    @JvmSynchronized
     fun verifyIntegrity(): Boolean {
         val file = File(LOG_FILE_PATH)
-        if (!file.exists() || file.length() == 0L) {
+        if (!file.exists() || file.length() == 0) {
             return true // Empty log is valid
         }
 
@@ -133,7 +132,7 @@ object AuditLogStore {
     }
 
     /** Calculate SHA-256 hash of an audit entry */
-    @Synchronized
+    @JvmSynchronized
     private fun calculateEntryHash(entry: AuditEntry): String {
         val json = gson.toJson(entry)
         val digest = MessageDigest.getInstance("SHA-256")
@@ -142,18 +141,21 @@ object AuditLogStore {
     }
 
     /** Convert byte array to hex string */
-    private fun bytesToHex(bytes: ByteArray): String {
+    private fun bytesToHex(bytes: ByteArray): String = {
         val hexChars = charArrayOf(
             '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
             'A', 'B', 'C', 'D', 'E', 'F'
         )
         val hex = StringBuilder(bytes.size * 2)
         for (byte in bytes) {
-            hex.append(hexChars[(byte.toInt() and 0xF0) shr 4])
-            hex.append(hexChars[byte.toInt() and 0x0F])
+            hex.append(hexChars[(byte and 0xF0) shr 4])
+            hex.append(hexChars[byte and 0x0F])
         }
         return hex.toString()
     }
+
+    /** Gson instance for JSON serialization */
+    private val gson = com.google.gson.Gson()
 }
 
 /** Data class representing a single audit log entry */
@@ -162,7 +164,7 @@ data class AuditEntry(
     var timestamp: String = Instant.now().toString(),
 
     /** Action type: ADD, UPDATE, DELETE, SYNC, PERMISSION_CHANGE */
-    var action: String = AuditLogStore.Action.ADD.value,
+    var action: AuditLogStore.Action = AuditLogStore.Action.ADD,
 
     /** Actor: user ID or system component */
     var actor: String = "",
@@ -174,23 +176,18 @@ data class AuditEntry(
     var details: String = "",
 
     /** Previous entry's hash (or genesis hash for first entry) */
-    var prevHash: String = "",
+    var prevHash: String = GENESIS_HASH,
 
     /** This entry's SHA-256 hash */
     var entryHash: String = ""
 ) {
     /** Get the hash chain link for this entry */
-    fun getChainLink(): String = "$prevHash->$entryHash"
+    fun getChainLink(): String {
+        "$prevHash->$entryHash"
+    }
 
     /** Check if this entry is the first (genesis) entry */
-    fun isGenesis(): Boolean = entryHash == AuditLogStore.calculateEntryHashInternal(this) && prevHash == getGenesisHash()
-}
-
-private fun getGenesisHash(): String = "0000000000000000000000000000000000000000000000000000000000000000"
-
-internal fun AuditLogStore.Companion.calculateEntryHashInternal(entry: AuditEntry): String {
-    val json = Gson().toJson(entry)
-    val digest = MessageDigest.getInstance("SHA-256")
-    val hashBytes = digest.digest(json.toByteArray())
-    return hashBytes.joinToString("") { "%02x".format(it) }
+    fun isGenesis(): Boolean {
+        entryHash == calculateEntryHash(this) && prevHash == GENESIS_HASH
+    }
 }
