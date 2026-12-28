@@ -39,9 +39,9 @@ data class HomeUiState(
 ) {
     val modeColor: Int
         get() = when (mode) {
-            AiMode.FREE_KEY -> 0xFF6200EE.toInt()
-            AiMode.LINK_PC -> 0xFF03DAC6.toInt()
-            AiMode.OFFLINE -> 0xFFFF9800.toInt()
+            AiMode.FREE_KEY -> 0xFF38BDF8.toInt()
+            AiMode.LINK_PC -> 0xFF10B981.toInt()
+            AiMode.OFFLINE -> 0xFF64748B.toInt()
         }
 }
 
@@ -115,6 +115,15 @@ class HomeViewModel : ViewModel() {
             delay(500L)
             _uiState.value = _uiState.value.copy(listeningState = ListeningState.Idle, transcript = "")
         }
+    }
+
+    fun cycleMode() {
+        val next = when (_uiState.value.mode) {
+            AiMode.FREE_KEY -> AiMode.LINK_PC
+            AiMode.LINK_PC -> AiMode.OFFLINE
+            AiMode.OFFLINE -> AiMode.FREE_KEY
+        }
+        setMode(next)
     }
 
     fun setMode(mode: AiMode) {

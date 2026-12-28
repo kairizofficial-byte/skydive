@@ -17,7 +17,8 @@ object DesignTokens {
     val RadiusSm: Dp = 8.dp
     val RadiusMd: Dp = 12.dp
     val RadiusLg: Dp = 16.dp
-    val RadiusRound: Dp = 50.dp
+    val RadiusXl: Dp = 24.dp
+    val RadiusPill: Dp = 50.dp
 
     // Elevation
     val ElevationLow: Dp = 2.dp
@@ -29,54 +30,64 @@ object DesignTokens {
     val DurationMedium: Long = 300L
     val DurationSlow: Long = 500L
 
-    // Dark theme palette
+    // Dark ambient palette (sky HUD)
     object DarkPalette {
-        val Background = Color(0xFF0A0A0A)
-        val Surface = Color(0xFF121212)
-        val SurfaceVariant = Color(0xFF1E1E1E)
-        val Primary = Color(0xFF6200EE)
-        val PrimaryContainer = Color(0xFF3700B3)
-        val Secondary = Color(0xFF03DAC6)
-        val SecondaryContainer = Color(0xFF263238)
-        val Tertiary = Color(0xFFE8DEFF)
+        val Background = Color(0xFF05070A)
+        val AmbientGlow = Color(0xFF0D1B2A)
+        val Surface = Color(0xFF0B1118)
+        val SurfaceVariant = Color(0xFF131C26)
+        val Primary = Color(0xFF38BDF8)
+        val PrimaryContainer = Color(0xFF0C4A6E)
+        val Secondary = Color(0xFF22D3EE)
+        val SecondaryContainer = Color(0xFF155E75)
+        val Tertiary = Color(0xFF10B981)
         val Error = Color(0xFFF44337)
         val OnError = Color(0xFFFFFFFF)
-        val ErrorContainer = Color(0xFFB00020)
-        val OnPrimary = Color(0xFFFFFFFF)
-        val OnSurface = Color(0xFFFFFFFF)
-        val OnBackground = Color(0xFFFFFFFF)
-        val Outline = Color(0xFF555555)
-        val OnSecondary = Color(0xFFFFFFFF)
-        val Overlay = Color(0x80FFFFFF)
+        val ErrorContainer = Color(0xFF7F1D1D)
+        val OnPrimary = Color(0xFF05070A)
+        val OnSurface = Color(0xFFF1F5F9)
+        val OnBackground = Color(0xFFF1F5F9)
+        val Outline = Color(0x1F94A3B8)
+        val OnSecondary = Color(0xFF05070A)
+        val Overlay = Color(0x99FFFFFF)
     }
 
-    // Glassmorphism colors
+    // Glassmorphism recipe (liquid glass on dark)
     object Glass {
-        val Tint = Color(0x33FFFFFF)
-        val Blur = 16f
-        val Border = Color(0x26FFFFFF)
+        val Fill = Color.White.copy(alpha = 0.06f)
+        val FillStrong = Color.White.copy(alpha = 0.08f)
+        val Border = Color.White.copy(alpha = 0.12f)
+        val BorderStrong = Color.White.copy(alpha = 0.14f)
+        val Radius = 24.dp
     }
 
-    // Orb animation colors
+    // Orb state colors
     object OrbColors {
-        val Idle = Color(0xFF6200EE)
-        val Listening = Color(0xFF6200EE)
-        val Thinking = Color(0xFFFFC107)
-        val Acting = Color(0xFF03DAC6)
+        val Idle = Color(0xFF64748B)
+        val Listening = Color(0xFF38BDF8)
+        val Thinking = Color(0xFF22D3EE)
+        val Acting = Color(0xFF10B981)
     }
 
-    // AI Modes
+    // AI mode colors (mode chip dot)
     object Modes {
-        val FreeKey = Color(0xFF6200EE)
-        val LinkPC = Color(0xFF03DAC6)
-        val Offline = Color(0xFFFF9800)
+        val FreeKey = Color(0xFF38BDF8)
+        val LinkPC = Color(0xFF10B981)
+        val Offline = Color(0xFF64748B)
     }
 
     // Status indicators
     object Status {
-        val Active = Color(0xFF03DAC6)
-        val Warning = Color(0xFFFFC107)
+        val Active = Color(0xFF38BDF8)
+        val Warning = Color(0xFFFBBF24)
         val Danger = Color(0xFFF44337)
-        val Success = Color(0xFF4CAF50)
+        val Success = Color(0xFF10B981)
+    }
+
+    // Text hierarchy on dark glass
+    object Text {
+        val Primary = Color(0xFFF1F5F9)
+        val Secondary = Color.White.copy(alpha = 0.64f)
+        val Tertiary = Color.White.copy(alpha = 0.42f)
     }
 }
