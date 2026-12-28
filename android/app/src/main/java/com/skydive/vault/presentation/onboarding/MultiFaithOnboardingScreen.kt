@@ -155,7 +155,7 @@ fun ProfileCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = if (profile.showPrayerTimes) "Includes prayer times & adzan" else "No prayer time display",
+                    text = if (profile.showsPrayerTimes) "Includes prayer times & adzan" else "No prayer time display",
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

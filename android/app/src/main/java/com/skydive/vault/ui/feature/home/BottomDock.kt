@@ -26,7 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Camera
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Chat
-import androidx.compose.material.icons.filled.Crosshairs
+import androidx.compose.material.icons.filled.GpsFixed
 
 @Composable
 fun BottomDock(
@@ -68,7 +68,7 @@ fun BottomDock(
 
                 DockButton(onClick = onChatClick, icon = Icons.Default.Chat)
 
-                DockButton(onClick = onCrosshairClick, icon = Icons.Default.Crosshairs)
+                DockButton(onClick = onCrosshairClick, icon = Icons.Default.GpsFixed)
             }
         }
     }

@@ -1,15 +1,23 @@
 package com.skydive.vault.ui.feature.home
 
-import androidx.compose.animation.core.*
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.ShadingStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.skydive.vault.ui.theme.DesignTokens
 
@@ -17,7 +25,7 @@ import com.skydive.vault.ui.theme.DesignTokens
 fun OrbIndicator(
     state: ListeningState,
     modifier: Modifier = Modifier,
-    size: androidx.compose.ui.unit.Dp = 80.dp
+    orbSize: Dp = 80.dp
 ) {
     val color = when (state) {
         ListeningState.Idle -> DesignTokens.OrbColors.Idle
@@ -26,70 +34,81 @@ fun OrbIndicator(
         ListeningState.Acting -> DesignTokens.OrbColors.Acting
     }
 
-    val pulseScale by animateFloatAsState(
-        targetValue = when (state) {
-            ListeningState.Idle -> 1.0f
-            else -> 1.0f + 0.1f * (1 - kotlin.math.cos(kotlin.math.PI * (System.currentTimeMillis() % 1000) / 500f))
-        },
-        animationSpec = infiniteAnimatable()
-    }
+    val isActive = state != ListeningState.Idle
 
-    val alpha by animateFloatAsState(
+    val infiniteTransition = rememberInfiniteTransition(label = "orbPulse")
+
+    val pulseScale by infiniteTransition.animateFloat(
+        initialValue = 1.0f,
+        targetValue = if (isActive) 1.08f else 1.0f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1200, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "pulseScale"
+    )
+
+    val glowPulse by infiniteTransition.animateFloat(
+        initialValue = 0.2f,
+        targetValue = if (isActive) 0.5f else 0.2f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1200, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "glowPulse"
+    )
+
+    val baseAlpha by animateFloatAsState(
         targetValue = when (state) {
             ListeningState.Idle -> 0.6f
             ListeningState.Listening -> 0.8f
             else -> 1.0f
         },
-        animationSpec = tween(300)
-    )
-
-    val glowAlpha by animateFloatAsState(
-        targetValue = when (state) {
-            ListeningState.Idle -> 0.2f
-            else -> 0.5f
-        },
-        animationSpec = infiniteVibrationalTransition(color, state)
+        animationSpec = tween(300),
+        label = "baseAlpha"
     )
 
     Box(
-        modifier = modifier
-            .size(size)
-            .scale(pulseScale)
+        modifier = modifier.size(orbSize),
+        contentAlignment = Alignment.Center
     ) {
-        Canvas(modifier = Modifier.size(size)) {
-            val centerX = size.width / 2
-            val centerY = size.height / 2
-            val radius = (size.width / 2) * 0.9f
+        Canvas(modifier = Modifier.size(orbSize)) {
+            val center = Offset(size.width / 2, size.height / 2)
+            val radius = (size.minDimension / 2) * 0.9f
 
-            drawCircle(
-                color = color.copy(alpha = alpha),
-                radius = radius,
-                center = androidx.compose.ui.Offset(centerX, centerY)
-            )
-
-            if (state != ListeningState.Idle) {
+            if (isActive) {
                 drawCircle(
-                    color = color.copy(alpha = glowAlpha),
-                    radius = radius * 1.3f,
-                    center = androidx.compose.ui.Offset(centerX, centerY),
-                    shadeStyle = ShadingStyle.radialGradient(
-                        colors = listOf(color.copy(alpha = glowAlpha), Color.Transparent)
-                    )
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            color.copy(alpha = glowPulse * 0.4f),
+                            Color.Transparent
+                        ),
+                        center = center,
+                        radius = radius * 1.6f
+                    ),
+                    radius = radius * 1.6f,
+                    center = center
                 )
             }
+
+            drawCircle(
+                color = color.copy(alpha = baseAlpha),
+                radius = radius * pulseScale,
+                center = center
+            )
+
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        Color.White.copy(alpha = 0.3f),
+                        Color.Transparent
+                    ),
+                    center = center.copy(y = center.y - radius * 0.4f),
+                    radius = radius * 0.9f
+                ),
+                radius = radius * pulseScale,
+                center = center
+            )
         }
     }
-}
-
-@Composable
-fun infiniteVibrationalTransition(color: Color, state: ListeningState): Float {
-    val infiniteTransition = rememberInfiniteTransition()
-    return infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(1000, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        )
-    ).value
 }

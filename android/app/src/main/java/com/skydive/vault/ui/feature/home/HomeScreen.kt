@@ -63,7 +63,7 @@ fun HomeScreen(
                 actions = {
                     IconButton(
                         onClick = { onSettingsClick() },
-                        colors = IconButtonDefaults.textButtonColors(
+                        colors = IconButtonDefaults.iconButtonColors(
                             containerColor = Color(0x33FFFFFF)
                         )
                     ) {
@@ -76,7 +76,7 @@ fun HomeScreen(
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color(0x1AFFFFFF),
-                    navigationIconColor = MaterialTheme.colorScheme.onSurface
+                    navigationIconContentColor = MaterialTheme.colorScheme.onSurface
                 )
             )
         },
@@ -122,7 +122,7 @@ fun HomeScreen(
                                 }
                             }
                     ) {
-                        OrbIndicator(state = uiState.listeningState, size = 120.dp)
+                        OrbIndicator(state = uiState.listeningState, orbSize = 120.dp)
                     }
 
                     Spacer(modifier = Modifier.height(32.dp))
@@ -175,7 +175,6 @@ fun ModeBadge(
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
