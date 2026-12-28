@@ -11,6 +11,7 @@ import com.skydive.vault.core.domain.RoutineProfile
 import com.skydive.vault.ui.feature.onboarding.LoginScreen
 import com.skydive.vault.ui.feature.onboarding.OnboardingScreen
 import com.skydive.vault.ui.feature.home.HomeScreen
+import com.skydive.vault.ui.feature.home.RoutinesScreen
 import com.skydive.vault.ui.settings.SettingsScreen
 
 @Composable
@@ -39,7 +40,8 @@ fun SkyDiveNavHost(
         }
         composable("home") {
             HomeScreen(
-                onSettingsClick = { navController.navigate("settings") }
+                onSettingsClick = { navController.navigate("settings") },
+                onNavToRoutines = { navController.navigate("routines") }
             )
         }
         composable("settings") {
@@ -50,6 +52,11 @@ fun SkyDiveNavHost(
                 onRoutineChanged = { },
                 onOverlayToggled = { },
                 overlayEnabled = false
+            )
+        }
+        composable("routines") {
+            RoutinesScreen(
+                onBack = { navController.popBackStack() }
             )
         }
     }
