@@ -25,10 +25,10 @@ object DesignTokens {
     val ElevationMedium: Dp = 8.dp
     val ElevationHigh: Dp = 16.dp
 
-    // Animation durations
-    val DurationFast: Long = 150L
-    val DurationMedium: Long = 300L
-    val DurationSlow: Long = 500L
+    // Animation durations (tween() takes Int millis)
+    val DurationFast: Int = 150
+    val DurationMedium: Int = 300
+    val DurationSlow: Int = 500
 
     // Dark ambient palette (sky HUD)
     object DarkPalette {
