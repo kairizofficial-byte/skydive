@@ -1,9 +1,9 @@
 package com.skydive.vault.ui.feature.home
 
-enum class AiMode(val id: String, val displayName: String, val iconRes: Int) {
-    FREE_KEY("free", "Free Key", R.drawable.ic_free_key),
-    LINK_PC("link", "Link PC", R.drawable.ic_link_pc),
-    OFFLINE("offline", "On-Device", R.drawable.ic_offline);
+enum class AiMode(val id: String, val displayName: String, val iconRes: Int = 0) {
+    FREE_KEY("free", "Free Key", iconRes = 0),
+    LINK_PC("link", "Link PC", iconRes = 0),
+    OFFLINE("offline", "On-Device", iconRes = 0);
 
     companion object {
         fun fromId(id: String): AiMode = when (id) {
@@ -54,16 +54,15 @@ data class ApiKeyData(
 data class Routine(
     val id: String,
     val name: String,
-    val iconRes: Int,
     val description: String
 ) {
     companion object {
         val mockRoutines = listOf(
-            Routine("alarm", "Alarm", R.drawable.ic_alarm, "Set alarm"),
-            Routine("timer", "Timer", R.drawable.ic_timer, "Start timer"),
-            Routine("lamp", "Lamp", R.drawable.ic_lamp, "Toggle lights"),
-            Routine("volume", "Volume", R.drawable.ic_volume, "Adjust volume"),
-            Routine("battery", "Battery", R.drawable.ic_battery, "Show battery info")
+            Routine("alarm", "Alarm", "Set alarm"),
+            Routine("timer", "Timer", "Start timer"),
+            Routine("lamp", "Lamp", "Toggle lights"),
+            Routine("volume", "Volume", "Adjust volume"),
+            Routine("battery", "Battery", "Show battery info")
         )
     }
 }
