@@ -37,13 +37,17 @@ object DesignTokens {
         val Primary = Color(0xFF6200EE)
         val PrimaryContainer = Color(0xFF3700B3)
         val Secondary = Color(0xFF03DAC6)
+        val SecondaryContainer = Color(0xFF263238)
         val Tertiary = Color(0xFFE8DEFF)
-        val Error = Color(0xFFCF6679)
+        val Error = Color(0xFFF44337)
+        val OnError = Color(0xFFFFFFFF)
+        val ErrorContainer = Color(0xFFB00020)
         val OnPrimary = Color(0xFFFFFFFF)
         val OnSurface = Color(0xFFFFFFFF)
         val OnBackground = Color(0xFFFFFFFF)
         val Outline = Color(0xFF555555)
-        val OverlayOverlay = Color(0x80FFFFFF)
+        val OnSecondary = Color(0xFFFFFFFF)
+        val Overlay = Color(0x80FFFFFF)
     }
 
     // Glassmorphism colors

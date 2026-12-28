@@ -6,7 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.skydive.vault.core.faith.FaithProfile
+import com.skydive.vault.core.domain.FaithProfile
 import com.skydive.vault.core.domain.RoutineProfile
 import com.skydive.vault.ui.feature.onboarding.LoginScreen
 import com.skydive.vault.ui.feature.onboarding.OnboardingScreen
