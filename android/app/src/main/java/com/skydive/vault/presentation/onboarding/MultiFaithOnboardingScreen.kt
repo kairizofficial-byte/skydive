@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.Arrangement
+import com.skydive.vault.ui.theme.AppShapes
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -23,7 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.skydive.vault.core.faith.FaithProfile
+import com.skydive.vault.core.domain.FaithProfile
 
 @Composable
 fun MultiFaithOnboardingScreen(
@@ -135,7 +136,7 @@ fun ProfileCard(
                 MaterialTheme.colorScheme.surface
             }
         ),
-        shape = MaterialTheme.shapes.medium
+        shape = AppShapes.medium
     ) {
         Row(
             modifier = Modifier
@@ -154,7 +155,7 @@ fun ProfileCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = if (profile.showPrayerTimes) "Includes prayer times & adzan" else "No prayer time display",
+                    text = if (profile.showsPrayerTimes) "Includes prayer times & adzan" else "No prayer time display",
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

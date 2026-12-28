@@ -1,7 +1,7 @@
 package com.skydive.vault.ui.feature.onboarding
 
 import androidx.compose.runtime.Composable
-import com.skydive.vault.core.faith.FaithProfile
+import com.skydive.vault.core.domain.FaithProfile
 import com.skydive.vault.presentation.onboarding.MultiFaithOnboardingScreen
 
 @Composable

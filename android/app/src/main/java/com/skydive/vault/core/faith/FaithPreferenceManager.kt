@@ -2,6 +2,7 @@ package com.skydive.vault.core.faith
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.skydive.vault.core.domain.FaithProfile
 
 class FaithPreferenceManager(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences("skydive_faith_prefs", Context.MODE_PRIVATE)

@@ -14,6 +14,16 @@ enum class FaithProfile(val id: String, val displayName: String, val showsPrayer
     NEUTRAL_OFF("neutral", "Neutral/Agnostic", false);
 
     companion object {
+        fun fromString(value: String?): FaithProfile = when (value?.lowercase()) {
+            "islamic" -> ISLAM
+            "christian" -> CHRISTIAN
+            "catholic" -> CATHOLIC
+            "hindu" -> HINDU
+            "buddhist" -> BUDDHIST
+            "confucian" -> CONFUCIAN
+            else -> NEUTRAL_OFF
+        }
+
         fun fromId(id: String): FaithProfile = when (id) {
             "islamic" -> ISLAM
             "christian" -> CHRISTIAN

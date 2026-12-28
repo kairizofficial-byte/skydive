@@ -2,7 +2,7 @@ package com.skydive.vault.presentation.onboarding
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.skydive.vault.core.faith.FaithProfile
+import com.skydive.vault.core.domain.FaithProfile
 import com.skydive.vault.core.faith.FaithPreferenceManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

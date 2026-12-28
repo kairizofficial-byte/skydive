@@ -7,6 +7,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.skydive.vault.ui.theme.AppShapes
 
 @Composable
 fun LoginScreen() {
@@ -55,7 +56,7 @@ fun LoginScreen() {
         Button(
             onClick = { /* TODO: Implement Auth */ },
             modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.medium
+            shape = AppShapes.medium
         ) {
             Text("Login / Register")
         }
