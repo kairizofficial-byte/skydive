@@ -11,12 +11,43 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
+enum class AiMode(val id: String, val displayName: String) {
+    FREE_KEY("free", "Free Key"),
+    LINK_PC("link", "Link PC"),
+    OFFLINE("offline", "On-Device");
+
+    companion object {
+        fun fromId(id: String): AiMode = when (id) {
+            "free" -> FREE_KEY
+            "link" -> LINK_PC
+            "offline" -> OFFLINE
+            else -> FREE_KEY
+        }
+    }
+}
+
+enum class ListeningState {
+    Idle, Listening, Thinking, Acting
+}
+
+data class HomeUiState(
+    val mode: AiMode = AiMode.FREE_KEY,
+    val listeningState: ListeningState = ListeningState.Idle,
+    val isOverlayEnabled: Boolean = false,
+    val transcript: String = "",
+    val currentApiKey: String? = null
+) {
+    val modeColor: Int
+        get() = when (mode) {
+            AiMode.FREE_KEY -> 0xFF6200EE.toInt()
+            AiMode.LINK_PC -> 0xFF03DAC6.toInt()
+            AiMode.OFFLINE -> 0xFFFF9800.toInt()
+        }
+}
+
 class HomeViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState = _uiState.asStateFlow()
-
-    var state by mutableStateOf(ListeningState.Idle)
-        private set
 
     fun cycleState() {
         val currentState = _uiState.value.listeningState
