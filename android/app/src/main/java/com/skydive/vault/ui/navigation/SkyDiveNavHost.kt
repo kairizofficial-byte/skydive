@@ -10,14 +10,14 @@ import com.skydive.vault.core.faith.FaithProfile
 import com.skydive.vault.core.domain.RoutineProfile
 import com.skydive.vault.ui.feature.onboarding.LoginScreen
 import com.skydive.vault.ui.feature.onboarding.OnboardingScreen
-import com.skydive.vault.ui.feature.vault.VaultMainScreen
+import com.skydive.vault.ui.feature.home.HomeScreen
 import com.skydive.vault.ui.settings.SettingsScreen
 
 @Composable
 fun SkyDiveNavHost(
     navController: NavHostController = rememberNavController()
 ) {
-    val startDestination = remember { "onboarding" }
+    val startDestination = remember { "home" }
 
     NavHost(
         navController = navController,
@@ -25,7 +25,7 @@ fun SkyDiveNavHost(
     ) {
         composable("onboarding") {
             OnboardingScreen(
-                selectedProfile = com.skydive.vault.core.faith.FaithProfile.ISLAM,
+                selectedProfile = FaithProfile.ISLAM,
                 onSelectProfile = { /* TODO: Store via ViewModel/DataStore */ },
                 onComplete = { navController.navigate("vault") }
             )
@@ -34,12 +34,18 @@ fun SkyDiveNavHost(
             LoginScreen()
         }
         composable("vault") {
-            VaultMainScreen()
+            // Redirect to home for UI rebuild
+            navController.navigate("home")
+        }
+        composable("home") {
+            HomeScreen(
+                onSettingsClick = { navController.navigate("settings") }
+            )
         }
         composable("settings") {
             SettingsScreen(
-                currentFaith = com.skydive.vault.core.domain.FaithProfile.ISLAM,
-                currentRoutine = com.skydive.vault.core.domain.RoutineProfile.STANDARD,
+                currentFaith = FaithProfile.ISLAM,
+                currentRoutine = RoutineProfile.STANDARD,
                 onFaithChanged = { },
                 onRoutineChanged = { },
                 onOverlayToggled = { },

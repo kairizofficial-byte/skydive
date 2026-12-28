@@ -1,0 +1,96 @@
+package com.skydive.vault.ui.feature.home
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlin.random.Random
+
+class HomeViewModel : ViewModel() {
+    private val _uiState = MutableStateFlow(HomeUiState())
+    val uiState = _uiState.asStateFlow()
+
+    var state by mutableStateOf(ListeningState.Idle)
+        private set
+
+    fun cycleState() {
+        val currentState = _uiState.value.listeningState
+        val nextState = when (currentState) {
+            ListeningState.Idle -> ListeningState.Listening
+            ListeningState.Listening -> ListeningState.Thinking
+            ListeningState.Thinking -> ListeningState.Acting
+            ListeningState.Acting -> {
+                simulateAction()
+                ListeningState.Idle
+            }
+        }
+        _uiState.value = _uiState.value.copy(listeningState = nextState)
+        updateTranscript(nextState)
+    }
+
+    private fun updateTranscript(state: ListeningState) {
+        when (state) {
+            ListeningState.Idle -> {
+                _uiState.value = _uiState.value.copy(transcript = "")
+            }
+            ListeningState.Listening -> {
+                viewModelScope.launch {
+                    val words = listOf("Hey", "SkyDive,", "what's", "the", "weather?")
+                    var transcript = ""
+                    words.forEach { word ->
+                        transcript += "$word "
+                        _uiState.value = _uiState.value.copy(transcript = transcript.trim())
+                        delay(150L)
+                    }
+                }
+            }
+            ListeningState.Thinking -> {
+                viewModelScope.launch {
+                    val thinkingPhrases = listOf(
+                        "Processing...",
+                        "Analyzing request...",
+                        "Searching knowledge base...",
+                        "Generating response..."
+                    )
+                    val phrase = thinkingPhrases[Random.nextInt(thinkingPhrases.size)]
+                    _uiState.value = _uiState.value.copy(transcript = phrase)
+                    delay(500L)
+                }
+            }
+            ListeningState.Acting -> {
+                viewModelScope.launch {
+                    val actions = listOf(
+                        "Action: Fetching information",
+                        "Action: Creating response",
+                        "Action: Processing completed"
+                    )
+                    val action = actions[Random.nextInt(actions.size)]
+                    _uiState.value = _uiState.value.copy(transcript = action)
+                    delay(800L)
+                }
+            }
+        }
+    }
+
+    private fun simulateAction() {
+        viewModelScope.launch {
+            delay(300L)
+            _uiState.value = _uiState.value.copy(transcript = "Done!")
+            delay(500L)
+            _uiState.value = _uiState.value.copy(listeningState = ListeningState.Idle, transcript = "")
+        }
+    }
+
+    fun setMode(mode: AiMode) {
+        _uiState.value = _uiState.value.copy(mode = mode)
+    }
+
+    fun toggleOverlay(enabled: Boolean) {
+        _uiState.value = _uiState.value.copy(isOverlayEnabled = enabled)
+    }
+}
